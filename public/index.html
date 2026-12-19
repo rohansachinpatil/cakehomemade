@@ -72,9 +72,12 @@
         <div class="controls">
           <button id="prev" aria-label="Previous cake"><svg class="icon"><use href="#arrow"/></svg></button>
           <button id="next" aria-label="Next cake"><svg class="icon"><use href="#arrow"/></svg></button>
+          <button id="rotation" type="button" aria-label="Pause slideshow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 5l11 7-11 7Z"/></svg>
+          </button>
           <div class="counter" aria-hidden="true"><span id="number">01</span><div class="track"></div>03</div>
         </div>
-        <button class="featured" data-product="berry" aria-live="polite">
+        <button class="featured" data-product="berry" aria-live="off">
           <span><b>Strawberry Chantilly</b><small>From ₹1,650</small></span>
           <svg class="icon"><use href="#diagonal"/></svg>
         </button>

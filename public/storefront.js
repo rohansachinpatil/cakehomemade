@@ -23,6 +23,11 @@ window.cakes = [
   const hero = $(".hero");
   const featured = $(".featured");
   const slides = [...document.querySelectorAll(".still")];
+  const rotation = $("#rotation");
+  const interval = 5000;
+  let paused = motion.matches;
+  let inView = true;
+  let timer;
   let slide = 0;
 
   function setMenu(isOpen) {
@@ -45,6 +50,35 @@ window.cakes = [
   });
   matchMedia("(min-width:800px)").addEventListener("change", () => setMenu(false));
 
+  function scheduleSlide() {
+    clearTimeout(timer);
+    if (paused || document.hidden || !inView) return;
+    timer = setTimeout(() => {
+      if ($("dialog[open]") || header.classList.contains("open") ||
+          featured.matches(":focus-visible") ||
+          (matchMedia("(hover:hover)").matches && featured.matches(":hover"))) {
+        scheduleSlide();
+        return;
+      }
+      selectSlide(slide+1);
+    }, interval);
+  }
+  function setPaused(value) {
+    paused = value;
+    rotation.classList.toggle("paused", paused);
+    rotation.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    featured.setAttribute("aria-live", paused ? "polite" : "off");
+    scheduleSlide();
+  }
+  rotation.addEventListener("click", () => setPaused(!paused));
+  document.addEventListener("visibilitychange", scheduleSlide);
+  motion.addEventListener("change", () => setPaused(motion.matches));
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .25;
+      scheduleSlide();
+    },{threshold:.25}).observe(hero);
+  }
   function selectSlide(index) {
     slide = (index + slides.length) % slides.length;
     slides.forEach((item,i) => item.classList.toggle("current",i === slide));
@@ -54,21 +88,26 @@ window.cakes = [
     featured.querySelector("small").textContent = price(cake);
     $("#number").textContent = String(slide + 1).padStart(2,"0");
     $(".track").style.setProperty("--position",slide * 100 + "%");
+    scheduleSlide();
     if (!motion.matches) featured.animate([{opacity:.3,transform:"translateY(5px)"},{opacity:1,transform:"none"}],{duration:420});
   }
   $("#prev").addEventListener("click", () => selectSlide(slide-1));
   $("#next").addEventListener("click", () => selectSlide(slide+1));
   let start;
   hero.addEventListener("touchstart", e => {
+    clearTimeout(timer);
     start = e.touches.length === 1 && !e.target.closest("a,button") ? e.touches[0] : null;
   },{passive:true});
   hero.addEventListener("touchend", e => {
+    scheduleSlide();
     if (!start) return;
     const dx = e.changedTouches[0].clientX-start.clientX;
     const dy = e.changedTouches[0].clientY-start.clientY;
     if (Math.abs(dx) > Math.max(48, Math.abs(dy)*1.6)) selectSlide(slide + (dx<0?1:-1));
     start = null;
   },{passive:true});
+  hero.addEventListener("touchcancel", scheduleSlide, {passive:true});
+  setPaused(paused);
   selectSlide(0);
 
   // Catalogue and search both open the same product drawer.
