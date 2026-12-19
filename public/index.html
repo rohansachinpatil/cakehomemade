@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#66040d">
+  <meta name="description" content="Explore Cake Homemade's small-batch cakes. Choose your flavour, size and message, or plan a custom cake with our baker.">
+  <title>Cake Homemade — Cakes made to order</title>
+  <link rel="preload" as="font" crossorigin href="assets/fraunces-normal.woff2">
+  <link rel="preload" as="font" crossorigin href="assets/fraunces-italic.woff2">
+  <link rel="preload" as="image" href="assets/berry-feature.webp">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="commerce.css">
+  <script defer src="storefront.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="slice" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
+        <path d="M3 22 28 12c6 1 10 5 12 10v14c-11 2-24 2-37 0Zm0 0q18 3 37 0M3 31q18 3 37 0M3 25q4 7 9 1 5 7 10 0 5 7 10 0 4 5 8-1"/>
+        <circle cx="23" cy="13" r="4.6" fill="currentColor"/>
+        <path d="M23 11q1-7 8-8"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 7.5h15L21 21H3zM8.5 9V6a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="cherries" viewBox="0 0 90 76">
+      <g stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M25 47C43 42 54 19 54 7c3 23 15 24 10 42M54 11C38 4 29 11 23 25c16 2 24-6 31-14Zm-25 10 19-9M54 10q14-10 26 9c-11 2-20-1-26-9Z"/>
+        <path d="M24 43C6 35 3 62 18 67c13 5 27-9 21-21-3-6-10-6-15-3Zm39 4C49 37 39 61 55 70c17 9 30-14 21-22-3-3-8-3-13-1Z" fill="currentColor"/>
+        <path d="M16 48q-3 3-2 8m39-3q-2 3-1 6" stroke="var(--paper)" stroke-width="3"/>
+      </g>
+    </symbol>
+  </svg>
+  <a class="skip" href="#shop">Skip to cakes</a>
+  <aside class="demo-rail">OK COOL · DEMO</aside>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Cake Homemade home"><svg aria-hidden="true"><use href="#slice"/></svg><span>Cake <i>Homemade</i></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#shop">Shop cakes</a>
+      <a href="#custom">Custom orders</a>
+      <a href="#about">Our kitchen</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+    <div class="tools">
+      <button type="button" aria-label="Search cakes" id="open-search"><svg class="icon"><use href="#lens"/></svg></button>
+      <button type="button" data-cart aria-label="Open cart"><svg class="icon"><use href="#bag"/></svg><span class="cart-label">Cart</span><span data-count>0</span></button>
+      <button type="button" id="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="hero" aria-label="Featured cakes" aria-roledescription="carousel">
+      <div class="stage" aria-hidden="true">
+        <div class="still current"><img src="assets/berry-feature.webp" alt="" fetchpriority="high"></div>
+        <div class="still"><img src="assets/truffle-feature.webp" alt="" fetchpriority="low"></div>
+        <div class="still"><img src="assets/gold-feature.webp" alt="" fetchpriority="low"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="kicker hero-kicker">Small batch <span></span> Made to order</p>
+        <h1>Freshly baked<br><em>happiness.<svg viewBox="0 0 51 46" aria-hidden="true"><path d="M4 25Q9 11 13 4M16 32q11-9 23-16M21 42q13-2 26-1"/></svg></em></h1>
+        <p class="intro">Handcrafted cakes for birthdays, weddings and the days you just want a slice.</p>
+        <div class="hero-links">
+          <a class="pill" href="#shop">Shop cakes <svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="under" href="#custom">Custom orders <svg class="icon"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-base">
+        <div class="controls">
+          <button id="prev" aria-label="Previous cake"><svg class="icon"><use href="#arrow"/></svg></button>
+          <button id="next" aria-label="Next cake"><svg class="icon"><use href="#arrow"/></svg></button>
+          <div class="counter" aria-hidden="true"><span id="number">01</span><div class="track"></div>03</div>
+        </div>
+        <button class="featured" data-product="berry" aria-live="polite">
+          <span><b>Strawberry Chantilly</b><small>From ₹1,650</small></span>
+          <svg class="icon"><use href="#diagonal"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="about" aria-label="Our kitchen">
+      <svg class="fruit" data-rise aria-hidden="true"><use href="#cherries"/></svg>
+      <p class="welcome-copy">The best celebrations start with a good cake. We bake every order fresh, with generous frosting and a little extra love.</p>
+    </section>
+
+    <section id="shop" class="wrap" aria-labelledby="shop-title">
+      <div class="collection-head" data-rise>
+        <h2 id="shop-title">Shop <em>cakes</em></h2>
+        <div class="sorter">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12m-9 6h6"/></svg>
+          <select id="sort" aria-label="Sort cakes">
+            <option value="default">Featured</option>
+            <option value="asc">Price, low to high</option>
+            <option value="desc">Price, high to low</option>
+          </select>
+        </div>
+      </div>
+      <div class="category-list" role="group" aria-label="Filter by flavour">
+        <button aria-pressed="true" data-filter="">All cakes</button>
+        <button aria-pressed="false" data-filter="Strawberry">Strawberry</button>
+        <button aria-pressed="false" data-filter="Chocolate">Chocolate</button>
+        <button aria-pressed="false" data-filter="Vanilla">Vanilla</button>
+      </div>
+      <p class="sr-only" id="results" role="status"></p>
+      <div class="grid" id="catalogue"></div>
+    </section>
+
+    <section id="custom">
+      <img src="assets/custom.webp" loading="lazy" alt="A baker hand-piping ivory buttercream swags onto a pink cherry cake">
+      <div class="custom-copy" data-rise>
+        <p class="kicker">Custom orders</p>
+        <h2>Dream it.<br><em>We’ll bake it.</em></h2>
+        <p>Tell us your colours, favourite flavours and how many people are coming. We’ll plan your cake together on WhatsApp.</p>
+        <button class="pill" data-custom-order>Design your cake <svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq" aria-labelledby="questions">
+      <div data-rise><h2 id="questions">Before you <em>order</em></h2>
+        <button class="under" data-whatsapp>Ask us on WhatsApp <svg class="icon"><use href="#diagonal"/></svg></button>
+      </div>
+      <div class="answers" data-rise>
+        <details><summary>How far ahead should I order?</summary><p>We recommend at least 48 hours for a menu cake. If you have a particular design or a date coming up soon, ask us on WhatsApp before ordering.</p></details>
+        <details><summary>Can I add a birthday message?</summary><p>Yes. Open a cake, choose a size and add the words you’d like us to pipe. You can edit the message in your cart.</p></details>
+        <details><summary>Can I request an eggless cake?</summary><p>Contact us before ordering so we can discuss the recipe, ingredients and any allergies with you.</p></details>
+        <details><summary>How do pickup and payment work?</summary><p>Select your preferred pickup date at checkout and send the order on WhatsApp. We’ll confirm availability, pickup details and the final amount in the chat before you pay.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#home"><svg aria-hidden="true"><use href="#slice"/></svg><span>Cake <i>Homemade</i></span></a>
+    <div><a href="#shop">Shop cakes</a><a href="#custom">Custom orders</a><button data-whatsapp>WhatsApp us ↗</button></div>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+  <dialog id="search" aria-label="Find a cake">
+    <div class="search-bar">
+      <svg class="icon"><use href="#lens"/></svg>
+      <input type="search" aria-label="Search cakes by name or flavour" placeholder="Search by cake or flavour" autofocus>
+      <button id="close-search" aria-label="Close search"><svg class="icon"><use href="#plus"/></svg></button>
+    </div>
+    <div id="matches"></div>
+  </dialog>
+</body>
+</html>
